@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/JOIqgNvT6z9fMlS51YHhefFZR0Fj4A9i/dcbd8d4e-ebeb-4335-8834-2e94e700759c/files/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlashGen AI — The AI Study Coach That Gets You to Pass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --navy:    #0B2545;
+      --blue:    #1A4FA0;
+      --indigo:  #4F46E5;
+      --violet:  #7C3AED;
+      --gold:    #D4960A;
+      --gold-lt: #F0B429;
+      --green:   #10B981;
+      --white:   #FFFFFF;
+      --off:     #F8F9FC;
+      --gray:    #64748B;
+      --lt:      #E2E8F0;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; color:#1e293b; background:var(--white); overflow-x:hidden; }
+
+    /* NAV */
+    .topbar { background:var(--navy); color:rgba(255,255,255,.7); font-size:.78rem; padding:8px 48px; display:flex; justify-content:space-between; align-items:center; }
+    .topbar span { color:var(--gold-lt); font-weight:700; }
+    nav {
+      position:sticky; top:0; z-index:999;
+      background:rgba(11,37,69,.96); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 48px; border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-icon { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--indigo),var(--violet)); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+    .logo-text { font-family:'Sora',sans-serif; font-weight:800; font-size:1.15rem; color:var(--white); }
+    .logo-text span { color:var(--gold-lt); }
+    .nav-links { display:flex; gap:30px; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,.75); text-decoration:none; font-size:.85rem; font-weight:500; transition:color .2s; }
+    .nav-links a:hover { color:var(--white); }
+    .nav-actions { display:flex; gap:12px; align-items:center; }
+    .btn-nav-ghost { color:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.25); padding:9px 20px; border-radius:40px; font-size:.83rem; font-weight:600; text-decoration:none; transition:all .2s; }
+    .btn-nav-ghost:hover { border-color:var(--white); color:var(--white); }
+    .btn-nav-cta { background:linear-gradient(135deg,var(--indigo),var(--violet)); color:var(--white); padding:10px 22px; border-radius:40px; font-size:.83rem; font-weight:700; text-decoration:none; transition:all .2s; box-shadow:0 4px 14px rgba(79,70,229,.35); }
+    .btn-nav-cta:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(79,70,229,.5); }
+
+    /* HERO */
+    .hero {
+      min-height:100vh;
+      background:radial-gradient(ellipse at 70% 50%, rgba(79,70,229,.25) 0%, transparent 60%),
+                 radial-gradient(ellipse at 20% 80%, rgba(124,58,237,.2) 0%, transparent 55%),
+                 linear-gradient(160deg, #060d1f 0%, #0b1d3a 40%, #0d2454 100%);
+      display:flex; flex-direction:column; justify-content:center;
+      padding:0 48px; padding-top:70px;
+      position:relative; overflow:hidden;
+    }
+    .hero-grid { max-width:1200px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding:80px 0; }
+
+    /* floating orbs */
+    .orb { position:absolute; border-radius:50%; pointer-events:none; filter:blur(80px); opacity:.35; }
+    .orb-1 { width:500px; height:500px; background:var(--indigo); top:-100px; right:-100px; }
+    .orb-2 { width:350px; height:350px; background:var(--violet); bottom:-80px; left:10%; }
+    .orb-3 { width:200px; height:200px; background:var(--gold); top:40%; right:30%; opacity:.15; }
+
+    .hero-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(79,70,229,.2); border:1px solid rgba(79,70,229,.4);
+      color:rgba(200,190,255,.9); font-size:.75rem; font-weight:700;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:6px 16px; border-radius:40px; margin-bottom:24px;
+    }
+    .hero-pill .dot { width:6px; height:6px; border-radius:50%; background:#A78BFA; animation:blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .hero h1 {
+      font-family:'Sora',sans-serif; font-weight:800;
+      font-size:clamp(2.4rem,4.5vw,3.6rem);
+      color:var(--white); line-height:1.1; margin-bottom:20px;
+    }
+    .hero h1 .grad {
+      background:linear-gradient(90deg,#A78BFA,var(--gold-lt));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-desc { font-size:1.05rem; color:rgba(255,255,255,.65); line-height:1.8; margin-bottom:36px; max-width:520px; }
+    .hero-ctas { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+    .btn-grad {
+      background:linear-gradient(135deg,var(--indigo),var(--violet));
+      color:var(--white); padding:15px 32px; border-radius:50px;
+      font-weight:700; font-size:.97rem; text-decoration:none;
+      box-shadow:0 6px 24px rgba(79,70,229,.45); transition:all .25s;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-grad:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(79,70,229,.6); }
+    .btn-ghost-white { background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,.3); padding:14px 28px; border-radius:50px; font-weight:600; font-size:.97rem; text-decoration:none; transition:all .25s; }
+    .btn-ghost-white:hover { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.06); }
+    .hero-badges { display:flex; gap:20px; flex-wrap:wrap; }
+    .hbadge { display:flex; align-items:center; gap:7px; font-size:.82rem; color:rgba(255,255,255,.55); font-weight:500; }
+    .hbadge .check { color:#A78BFA; font-weight:900; }
+
+    /* Hero right — upload card */
+    .upload-card {
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+      border-radius:20px; padding:28px; backdrop-filter:blur(16px);
+    }
+    .upload-title { font-family:'Sora',sans-serif; font-weight:700; font-size:.9rem; color:rgba(255,255,255,.8); margin-bottom:16px; letter-spacing:.5px; }
+    .upload-items { display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+    .upload-item {
+      background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+      border-radius:12px; padding:12px 16px;
+      display:flex; align-items:center; gap:12px;
+      font-size:.88rem; color:rgba(255,255,255,.75); font-weight:500;
+      transition:background .2s;
+    }
+    .upload-item:hover { background:rgba(255,255,255,.12); }
+    .uico { font-size:1.1rem; }
+    .gen-btn {
+      width:100%; background:linear-gradient(135deg,var(--indigo),var(--violet));
+      color:var(--white); border:none; padding:14px; border-radius:12px;
+      font-weight:700; font-size:.95rem; cursor:pointer; transition:all .2s;
+      font-family:'Sora',sans-serif; letter-spacing:.3px;
+    }
+    .gen-btn:hover { opacity:.9; transform:scale(1.01); }
+    .gen-results { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+    .gen-tag {
+      background:rgba(79,70,229,.25); border:1px solid rgba(79,70,229,.4);
+      color:#A78BFA; font-size:.78rem; font-weight:700;
+      padding:5px 12px; border-radius:20px;
+    }
+
+    /* SECTION SHELL */
+    section { padding:100px 24px; }
+    .container { max-width:1160px; margin:0 auto; }
+    .eyebrow { font-size:.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--indigo); margin-bottom:10px; }
+    .sec-title { font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(1.9rem,3vw,2.8rem); color:var(--navy); line-height:1.18; margin-bottom:14px; }
+    .sec-title span { background:linear-gradient(90deg,var(--indigo),var(--violet)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sec-sub { font-size:1.02rem; color:var(--gray); line-height:1.8; max-width:560px; }
+    .tc { text-align:center; }
+    .tc .sec-sub { margin:0 auto; }
+
+    /* HOW IT WORKS */
+    .hiw-bg { background:var(--off); }
+    .steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; margin-top:64px; position:relative; }
+    .steps-grid::before { content:''; position:absolute; top:60px; left:10%; right:10%; height:2px; background:linear-gradient(90deg,var(--indigo),var(--violet)); opacity:.2; }
+    .step-card { text-align:center; padding:0 24px; position:relative; }
+    .step-num { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--indigo),var(--violet)); color:var(--white); font-family:'Sora',sans-serif; font-weight:800; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 6px 20px rgba(79,70,229,.35); }
+    .step-card h3 { font-family:'Sora',sans-serif; font-weight:700; font-size:1.05rem; color:var(--navy); margin-bottom:8px; }
+    .step-card p { font-size:.9rem; color:var(--gray); line-height:1.7; }
+
+    /* FEATURES */
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; margin-top:64px; }
+    .feat-card {
+      background:var(--white); border:1px solid var(--lt); border-radius:18px;
+      padding:32px 28px; transition:all .28s; position:relative; overflow:hidden;
+    }
+    .feat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--indigo),var(--violet)); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+    .feat-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,.1); border-color:transparent; }
+    .feat-card:hover::before { transform:scaleX(1); }
+    .feat-ico { width:52px; height:52px; border-radius:13px; background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(124,58,237,.1)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:18px; }
+    .feat-card h3 { font-family:'Sora',sans-serif; font-weight:700; font-size:1.05rem; color:var(--navy); margin-bottom:8px; }
+    .feat-card p { font-size:.9rem; color:var(--gray); line-height:1.72; }
+
+    /* PASS MY EXAM */
+    .exam-section { background:linear-gradient(145deg,#060d1f,#0d2454); color:var(--white); overflow:hidden; }
+    .exam-inner { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+    .exam-eyebrow { font-size:.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#A78BFA; margin-bottom:10px; }
+    .exam-title { font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(2rem,3.5vw,3rem); color:var(--white); line-height:1.12; margin-bottom:16px; }
+    .exam-title em { font-style:normal; background:linear-gradient(90deg,#A78BFA,var(--gold-lt)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .exam-desc { font-size:1rem; color:rgba(255,255,255,.65); line-height:1.8; margin-bottom:28px; }
+    .exam-steps { display:flex; flex-direction:column; gap:16px; }
+    .estep { display:flex; gap:14px; align-items:flex-start; }
+    .estep-num { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--indigo),var(--violet)); color:var(--white); font-weight:800; font-size:.85rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .estep p { font-size:.93rem; color:rgba(255,255,255,.75); line-height:1.6; padding-top:4px; }
+
+    /* Plan card */
+    .plan-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:26px; backdrop-filter:blur(10px); }
+    .plan-hdr { font-family:'Sora',sans-serif; font-weight:700; font-size:.9rem; color:var(--gold-lt); margin-bottom:16px; }
+    .plan-rows { display:flex; flex-direction:column; gap:8px; }
+    .plan-row { background:rgba(255,255,255,.06); border-radius:10px; padding:12px 16px; display:grid; grid-template-columns:60px 1fr 32px; align-items:center; gap:10px; }
+    .plan-day { font-size:.78rem; font-weight:700; color:#A78BFA; }
+    .plan-task { font-size:.85rem; color:rgba(255,255,255,.8); }
+    .plan-status { font-size:1rem; text-align:center; }
+    .readiness { margin-top:16px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.3); border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .readiness-label { font-size:.85rem; color:rgba(255,255,255,.7); }
+    .readiness-score { font-family:'Sora',sans-serif; font-weight:800; font-size:1.3rem; color:#34D399; }
+
+    /* PRICING */
+    .pricing-bg { background:var(--off); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:64px; }
+    .price-card { background:var(--white); border:1.5px solid var(--lt); border-radius:20px; padding:36px 28px; position:relative; transition:all .28s; }
+    .price-card:hover { box-shadow:0 16px 48px rgba(0,0,0,.1); }
+    .price-card.featured { background:linear-gradient(160deg,var(--indigo),var(--violet)); border-color:transparent; transform:scale(1.04); box-shadow:0 20px 60px rgba(79,70,229,.4); }
+    .price-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--gold-lt); color:var(--navy); font-size:.72rem; font-weight:800; padding:5px 16px; border-radius:20px; white-space:nowrap; letter-spacing:.5px; }
+    .price-tier { font-family:'Sora',sans-serif; font-weight:700; font-size:.9rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+    .price-card:not(.featured) .price-tier { color:var(--gray); }
+    .price-card.featured .price-tier { color:rgba(255,255,255,.7); }
+    .price-amt { font-family:'Sora',sans-serif; font-weight:800; font-size:2.8rem; color:var(--navy); line-height:1; }
+    .price-card.featured .price-amt { color:var(--white); }
+    .price-period { font-size:.85rem; color:var(--gray); margin-bottom:24px; }
+    .price-card.featured .price-period { color:rgba(255,255,255,.6); }
+    .price-div { height:1px; background:var(--lt); margin-bottom:20px; }
+    .price-card.featured .price-div { background:rgba(255,255,255,.2); }
+    .price-features { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+    .price-features li { display:flex; gap:10px; font-size:.88rem; align-items:flex-start; }
+    .price-features li .pico { color:var(--green); font-weight:900; }
+    .price-card.featured .price-features li { color:rgba(255,255,255,.85); }
+    .price-card.featured .price-features li .pico { color:#34D399; }
+    .price-btn { display:block; text-align:center; padding:14px; border-radius:50px; font-weight:700; font-size:.93rem; text-decoration:none; transition:all .25s; }
+    .price-btn-outline { border:1.5px solid var(--lt); color:var(--navy); }
+    .price-btn-outline:hover { border-color:var(--indigo); color:var(--indigo); }
+    .price-btn-white { background:var(--white); color:var(--indigo); }
+    .price-btn-white:hover { background:rgba(255,255,255,.9); }
+
+    /* STATS BAND */
+    .stats-band { background:linear-gradient(135deg,var(--indigo),var(--violet)); padding:70px 24px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; max-width:900px; margin:0 auto; text-align:center; }
+    .stat-num { font-family:'Sora',sans-serif; font-weight:800; font-size:2.4rem; color:var(--white); }
+    .stat-label { font-size:.85rem; color:rgba(255,255,255,.65); margin-top:4px; }
+
+    /* CTA FINAL */
+    .cta-final { background:var(--navy); text-align:center; padding:100px 24px; }
+    .cta-final h2 { font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(2rem,4vw,3rem); color:var(--white); margin-bottom:16px; line-height:1.15; }
+    .cta-final h2 em { font-style:normal; background:linear-gradient(90deg,#A78BFA,var(--gold-lt)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .cta-final p { font-size:1.05rem; color:rgba(255,255,255,.6); margin-bottom:36px; }
+
+    /* FOOTER */
+    footer { background:#040c1c; color:rgba(255,255,255,.4); text-align:center; padding:40px 24px; }
+    .footer-logo-wrap { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:12px; }
+    .footer-logo-icon { width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg,var(--indigo),var(--violet)); display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .footer-logo-name { font-family:'Sora',sans-serif; font-weight:800; color:rgba(255,255,255,.7); font-size:1rem; }
+    footer p { font-size:.82rem; line-height:2; }
+    .footer-links { display:flex; gap:24px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+    .footer-links a { color:rgba(255,255,255,.4); text-decoration:none; font-size:.82rem; transition:color .2s; }
+    .footer-links a:hover { color:rgba(255,255,255,.8); }
+
+    @media(max-width:900px) {
+      .hero-grid, .exam-inner { grid-template-columns:1fr; }
+      .upload-card { display:none; }
+      .pricing-grid { grid-template-columns:1fr; }
+      .price-card.featured { transform:none; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      nav { padding:14px 20px; }
+      .nav-links, .topbar { display:none; }
+      .hero { padding:0 24px; padding-top:60px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>⚡ FlashGen AI is launching soon — Join the waitlist</span>
+  <span>🎓 Built for Students. Powered by AI.</span>
+</div>
+
+<nav>
+  <a class="nav-logo" href="#home">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">Flash<span>Gen</span> AI</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#exam">Pass My Exam</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn-nav-ghost">Log In</a>
+    <a href="#" class="btn-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-pill"><div class="dot"></div> Powered by GPT-4o</div>
+      <h1>The AI Study Coach That Gets You to <span class="grad">Pass.</span></h1>
+      <p class="hero-desc">Upload any PDF, lecture, or handwritten notes. FlashGen AI instantly creates flashcards, quizzes, and a personalized day-by-day study plan — built around your exact exam date.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-grad">⚡ Start Studying Free</a>
+        <a href="#how" class="btn-ghost-white">See How It Works</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hbadge"><span class="check">✓</span> No credit card required</div>
+        <div class="hbadge"><span class="check">✓</span> 50 free flashcards/month</div>
+        <div class="hbadge"><span class="check">✓</span> iOS &amp; Android</div>
+      </div>
+    </div>
+    <div class="upload-card">
+      <div class="upload-title">📤 UPLOAD YOUR MATERIAL</div>
+      <div class="upload-items">
+        <div class="upload-item"><span class="uico">📄</span> Biology_Chapter7.pdf</div>
+        <div class="upload-item"><span class="uico">🎙️</span> Lecture_Recording.mp3</div>
+        <div class="upload-item"><span class="uico">📸</span> Handwritten_Notes.jpg</div>
+        <div class="upload-item"><span class="uico">🎬</span> youtube.com/watch?v=...</div>
+      </div>
+      <button class="gen-btn">⚡ Generate Study Materials</button>
+      <div class="gen-results">
+        <div class="gen-tag">🧠 42 Flashcards</div>
+        <div class="gen-tag">✅ 20-Q Quiz</div>
+        <div class="gen-tag">📝 MCQ Test</div>
+        <div class="gen-tag">🎯 Study Guide</div>
+        <div class="gen-tag">📅 14-Day Plan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-bg" id="how">
+  <div class="container tc">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="sec-title">From Upload to <span>Exam-Ready</span> in Minutes</h2>
+    <p class="sec-sub">No manual card creation. No guessing what to study. FlashGen AI does the work.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Upload Anything</h3><p>PDFs, slides, notes, YouTube links, audio recordings, or handwritten photos.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>AI Processes It</h3><p>GPT-4o reads and understands your material in seconds — no matter the format.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Get Your Study Kit</h3><p>Flashcards, quizzes, MCQ tests, fill-in-the-blank, and a full study guide are generated instantly.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>Study &amp; Pass</h3><p>Follow your personalized day-by-day plan. Track mastery. Walk into your exam confident.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="tc">
+      <div class="eyebrow">Features</div>
+      <h2 class="sec-title">Built Different. <span>Built to Win.</span></h2>
+      <p class="sec-sub">Every feature is designed to make studying faster, smarter, and actually effective.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-ico">📸</div><h3>Scan Handwritten Notes</h3><p>Take a photo of your notebook. AI-powered OCR extracts your handwriting and transforms it into organized, searchable flashcards.</p></div>
+      <div class="feat-card"><div class="feat-ico">🎙️</div><h3>Record Lectures</h3><p>Record class audio directly in the app. AI transcribes and generates flashcards automatically — so you can focus on listening, not note-taking.</p></div>
+      <div class="feat-card"><div class="feat-ico">🎮</div><h3>Gamified Studying</h3><p>Earn XP, maintain daily streaks, level up, unlock achievements, and compete on friend leaderboards to make studying addictive.</p></div>
+      <div class="feat-card"><div class="feat-ico">🔄</div><h3>Smart Spaced Repetition</h3><p>An adaptive SM-2 algorithm decides when each card reappears based on your performance — maximizing retention with minimum time.</p></div>
+      <div class="feat-card"><div class="feat-ico">🤖</div><h3>"Explain This Card"</h3><p>Don't understand an answer? Tap once and get a plain-language explanation with real-world examples — not just the answer repeated.</p></div>
+      <div class="feat-card"><div class="feat-ico">👨‍🏫</div><h3>AI Tutor Q&amp;A</h3><p>Ask "Why is this correct?" or "Can you explain this differently?" Your AI tutor explains concepts, not just answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASS MY EXAM MODE -->
+<section class="exam-section" id="exam">
+  <div class="container">
+    <div class="exam-inner">
+      <div>
+        <div class="exam-eyebrow">⭐ Flagship Feature</div>
+        <h2 class="exam-title">"Pass My Exam" <em>Mode</em></h2>
+        <p class="exam-desc">The feature no competitor does well. Enter your exam date and subject — FlashGen AI builds your complete study plan and guides you to pass, one day at a time.</p>
+        <div class="exam-steps">
+          <div class="estep"><div class="estep-num">1</div><p>Enter your <b>exam date</b>, subject, and upload your notes or textbook.</p></div>
+          <div class="estep"><div class="estep-num">2</div><p>AI <b>estimates flashcards needed</b> and builds a day-by-day study schedule.</p></div>
+          <div class="estep"><div class="estep-num">3</div><p>Study each day — AI <b>tracks your mastery</b> per topic automatically.</p></div>
+          <div class="estep"><div class="estep-num">4</div><p>Missed cards? <b>Schedule adjusts</b> in real time based on your performance.</p></div>
+          <div class="estep"><div class="estep-num">5</div><p>Your daily <b>Exam Readiness Score</b> shows exactly how prepared you are.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="plan-card">
+          <div class="plan-hdr">📅 Your Study Plan — Biology Final (14 days)</div>
+          <div class="plan-rows">
+            <div class="plan-row"><div class="plan-day">MON</div><div class="plan-task">Photosynthesis — 12 cards</div><div class="plan-status">✅</div></div>
+            <div class="plan-row"><div class="plan-day">TUE</div><div class="plan-task">Cell Division — 8 cards</div><div class="plan-status">✅</div></div>
+            <div class="plan-row"><div class="plan-day">WED</div><div class="plan-task">Genetics — 15 cards</div><div class="plan-status">⏳</div></div>
+            <div class="plan-row"><div class="plan-day">THU</div><div class="plan-task">Review weak cards (AI selected)</div><div class="plan-status">⬜</div></div>
+            <div class="plan-row"><div class="plan-day">FRI</div><div class="plan-task">Full chapter mock quiz</div><div class="plan-status">⬜</div></div>
+            <div class="plan-row" style="background:rgba(212,150,10,.12);border:1px solid rgba(212,150,10,.3);"><div class="plan-day" style="color:#F0B429;">EXAM</div><div class="plan-task" style="color:#F0B429;font-weight:600;">🎯 Exam Day</div><div class="plan-status">🏆</div></div>
+          </div>
+          <div class="readiness">
+            <div class="readiness-label">Current Exam Readiness</div>
+            <div class="readiness-score">72% Ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-grid">
+    <div><div class="stat-num">2.5B+</div><div class="stat-label">Students Worldwide</div></div>
+    <div><div class="stat-num">$6.5B</div><div class="stat-label">EdTech AI Market by 2027</div></div>
+    <div><div class="stat-num">10×</div><div class="stat-label">More Value Than Quizlet</div></div>
+    <div><div class="stat-num">45%</div><div class="stat-label">CAGR — AI in Education</div></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="pricing">
+  <div class="container tc">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="sec-title">Simple, <span>Student-Friendly</span> Pricing</h2>
+    <p class="sec-sub">Start free. Upgrade when you're ready. No hidden fees. Cancel anytime.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0</div>
+        <div class="price-period">forever</div>
+        <div class="price-div"></div>
+        <ul class="price-features">
+          <li><span class="pico">✓</span> 50 AI flashcards/month</li>
+          <li><span class="pico">✓</span> Basic quiz generation</li>
+          <li><span class="pico">✓</span> Standard study interface</li>
+          <li><span class="pico">✓</span> Mobile app access</li>
+          <li><span class="pico">✓</span> 3 uploads/month</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Get Started Free</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">⭐ MOST POPULAR</div>
+        <div class="price-tier">Pro</div>
+        <div class="price-amt">$9.99</div>
+        <div class="price-period">per month (or $79.99/year)</div>
+        <div class="price-div"></div>
+        <ul class="price-features">
+          <li><span class="pico">✓</span> Unlimited AI flashcards</li>
+          <li><span class="pico">✓</span> Unlimited PDF uploads</li>
+          <li><span class="pico">✓</span> Lecture recording + transcription</li>
+          <li><span class="pico">✓</span> Handwritten note scanning</li>
+          <li><span class="pico">✓</span> Pass My Exam Mode</li>
+          <li><span class="pico">✓</span> AI Tutor Q&amp;A</li>
+          <li><span class="pico">✓</span> Export to PDF</li>
+          <li><span class="pico">✓</span> Advanced analytics</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-white">Start 7-Day Free Trial</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Lifetime</div>
+        <div class="price-amt">$149</div>
+        <div class="price-period">one-time payment</div>
+        <div class="price-div"></div>
+        <ul class="price-features">
+          <li><span class="pico">✓</span> Everything in Pro</li>
+          <li><span class="pico">✓</span> Forever access — no renewal</li>
+          <li><span class="pico">✓</span> Priority support</li>
+          <li><span class="pico">✓</span> Early access to new features</li>
+          <li><span class="pico">✓</span> Founding member badge</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Buy Lifetime Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <h2>Stop Cramming.<br>Start <em>Passing.</em></h2>
+  <p>Join thousands of students who study smarter with FlashGen AI.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="#" class="btn-grad" style="font-size:1.05rem;padding:16px 38px;">⚡ Get Started Free</a>
+    <a href="#" class="btn-ghost-white" style="font-size:1.05rem;padding:15px 34px;">See the Demo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo-wrap">
+    <div class="footer-logo-icon">⚡</div>
+    <div class="footer-logo-name">FlashGen AI</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a>
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+  <p>© 2025 FlashGen AI. All rights reserved. Built for students, by builders who care about education.</p>
+</footer>
+
+</body>
+</html>
